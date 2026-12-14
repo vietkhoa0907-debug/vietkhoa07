@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thuỳ Anh ơi, thi thật tốt nhé!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="date-line">Gửi Thuỳ Anh trước giờ vào phòng thi</p>
+      <h1>Thuỳ Anh ơi,<br>thi thật tốt nhé!</h1>
+      <div class="score" id="score" aria-hidden="true">
+        <span>10</span>
+        <small>điểm</small>
+      </div>
+    </header>
+
+    <section class="block" aria-labelledby="packing">
+      <h2 id="packing">Hành trang vào phòng thi</h2>
+      <p class="hint">Tick từng mục. Đủ hết thì cô giáo sẽ chấm điểm.</p>
+      <ul class="checklist" id="checklist">
+        <li><label><input type="checkbox"><span>Ôn xong những gì cần ôn</span></label></li>
+        <li><label><input type="checkbox"><span>Bút, thước, giấy tờ đã nằm trong cặp</span></label></li>
+        <li><label><input type="checkbox"><span>Ngủ đủ giấc và ăn sáng đàng hoàng</span></label></li>
+        <li><label><input type="checkbox"><span>Hít một hơi thật sâu, thả lỏng vai</span></label></li>
+        <li><label><input type="checkbox"><span>Nhớ rằng mình đã cố gắng rất nhiều</span></label></li>
+      </ul>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <section class="block" aria-labelledby="wish">
+      <h2 id="wish">Lời chúc dành riêng cho bạn</h2>
+      <blockquote class="wish" id="wishText">Bạn đã học đủ nhiều rồi. Giờ chỉ cần tin vào chính mình.</blockquote>
+      <button class="btn" id="wishBtn" type="button">Nhận lời chúc khác</button>
+    </section>
+
+    <footer class="sign">
+      <p>Chúc Thuỳ Anh bình tĩnh, tỉnh táo và làm bài thật tốt.</p>
+      <p class="hand">Cố lên nhé!</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

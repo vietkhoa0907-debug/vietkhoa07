@@ -1,0 +1,200 @@
+:root {
+  --paper: #fbfaf4;
+  --grid: #c7d9ee;
+  --margin: #e9888a;
+  --ink: #1d2a5b;
+  --text: #232a3d;
+  --red: #d6322e;
+  --mark: #ffe98a;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Dancing Script", "Segoe Script", cursive;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1a2036;
+    --grid: #2b3a5e;
+    --margin: #a34f57;
+    --ink: #b9c8ff;
+    --text: #e6e9f5;
+    --red: #ff6b66;
+    --mark: #5a4d12;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  min-height: 100vh;
+}
+
+/* lề đỏ như trang vở */
+.page {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px 64px 56px;
+  padding-top: calc(48px + env(safe-area-inset-top, 0px));
+}
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 36px;
+  width: 2px;
+  background: var(--margin);
+}
+
+.hero { position: relative; padding-bottom: 28px; }
+
+.date-line {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(2.6rem, 11vw, 4.2rem);
+  line-height: 1.1;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* dấu điểm bút đỏ - điểm nhấn chính */
+.score {
+  position: absolute;
+  right: 0;
+  top: 56px;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--red);
+  font-family: var(--font-hand);
+  border: 4px solid var(--red);
+  border-radius: 50% 46% 52% 48%;
+  transform: rotate(-12deg) scale(0);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(.2, 1.6, .4, 1), opacity 0.2s;
+  background: var(--paper);
+}
+.score span { font-size: 3.4rem; font-weight: 700; line-height: 0.9; }
+.score small { font-size: 1.3rem; }
+.score.show { transform: rotate(-12deg) scale(1); opacity: 1; }
+
+.block { margin-top: 36px; }
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hint { margin: 0 0 14px; font-size: 0.92rem; opacity: 0.75; }
+
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li { margin: 0; }
+.checklist label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  cursor: pointer;
+}
+
+.checklist input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.checklist input::after {
+  content: "";
+  width: 7px;
+  height: 14px;
+  border: solid var(--red);
+  border-width: 0 4px 4px 0;
+  transform: rotate(40deg) scale(0);
+  transition: transform 0.15s;
+  margin-top: -3px;
+}
+.checklist input:checked::after { transform: rotate(40deg) scale(1); }
+.checklist input:focus-visible,
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.checklist input:checked + span {
+  background: linear-gradient(transparent 55%, var(--mark) 55%);
+}
+
+.status {
+  min-height: 1.6em;
+  margin: 12px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--red);
+}
+
+.wish {
+  margin: 14px 0 20px;
+  padding: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.7rem, 6vw, 2.2rem);
+  line-height: 1.35;
+  color: var(--ink);
+  min-height: 4.2em;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 22px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(1px); }
+
+.sign { margin-top: 48px; }
+.sign p { margin: 0; }
+.hand {
+  font-family: var(--font-hand);
+  font-size: 2.2rem;
+  color: var(--red);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .page { padding-left: 48px; padding-right: 16px; }
+  .page::before { left: 28px; }
+  .score { position: static; margin: 20px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
